@@ -3,6 +3,7 @@
 # Colors for output
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
+RED='\033[0;31m'
 NC='\033[0m' # No Color
 
 echo -e "${BLUE}Installing Claude Catalog Designer Template...${NC}"
@@ -11,11 +12,11 @@ echo -e "${BLUE}Installing Claude Catalog Designer Template...${NC}"
 TEMPLATE_DIR="$HOME/.claude/templates"
 mkdir -p "$TEMPLATE_DIR"
 
-# Copy template file
-cp templates/catalog-designer.md "$TEMPLATE_DIR/"
+# Download template directly from GitHub
+TEMPLATE_URL="https://raw.githubusercontent.com/lsctdc-maker/claude-catalog/main/templates/catalog-designer.md"
 
-# Verify installation
-if [ -f "$TEMPLATE_DIR/catalog-designer.md" ]; then
+# Download the template file
+if curl -fsSL "$TEMPLATE_URL" -o "$TEMPLATE_DIR/catalog-designer.md"; then
     echo -e "${GREEN}✅ Catalog Designer template installed successfully!${NC}"
     echo -e "${GREEN}📁 Location: $TEMPLATE_DIR/catalog-designer.md${NC}"
     echo ""
@@ -25,6 +26,6 @@ if [ -f "$TEMPLATE_DIR/catalog-designer.md" ]; then
     echo "Example:"
     echo "  claude --template catalog-designer \"Create a product catalog layout\""
 else
-    echo "❌ Installation failed. Please check permissions."
+    echo -e "${RED}❌ Failed to download template${NC}"
     exit 1
 fi
