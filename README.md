@@ -18,4 +18,4 @@ A professional Claude Code template for catalog design and visual merchandising,
 Run this command in your terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/claude-catalog-designer/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/lsctdc-maker/claude-catalog/main/install.sh | bash
